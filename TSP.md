@@ -1,4 +1,4 @@
-# PyMPL Procedures for TSP
+# PyMPL procedures for TSP
 
 #### ATSP_MTZ
 Usage: `$ATSP_MTZ{xvars, DL=False, cuts=False};`
