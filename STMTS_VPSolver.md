@@ -1,5 +1,10 @@
 ## VPSolver
 
+* [$VBP_LOAD[...]{...};](#vbp_load)
+* [$VBP_FLOW[...]{...};](#vbp_flow)
+* [$VBP_GRAPH[...]{...};](#vbp_graph)
+* [Return to the index](STMTS)
+
 #### VBP_LOAD
 Usage: `$VBP_LOAD[name]{fname, i0=0, d0=0};`
 
