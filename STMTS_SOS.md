@@ -1,4 +1,4 @@
-### Special ordered sets and piecewise linear functions
+## Special ordered sets and piecewise linear functions
 
 #### SOS1
 Usage: `$SOS1{varl, ub=1};`
