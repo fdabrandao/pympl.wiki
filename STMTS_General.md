@@ -2,13 +2,14 @@
 
 ### Table of Contents
 
-* [EVAL](#eval)
-* [EXEC](#exec)
-* [STMT](#stmt)
-* [SET](#set)
-* [PARAM](#param)
-* [VAR](#var)
-* [CON](#con)
+* [${...}$](#eval)
+* [$EXEC{...};](#exec)
+* [$STMT{...};](#stmt)
+* [$SET[...]{...};](#set)
+* [$PARAM[...]{...};](#param)
+* [$VAR[...]{...};](#var)
+* [$CON[...]{...};](#con)
+* [Other PyMPL Statements](STMTS)
 
 #### EVAL
 Usage: `${python expression}$`
