@@ -4,19 +4,19 @@ There are three types of statements:
 
 1. `${python code}$`
  
-  * [EVAL](STMT_General#eval): `${python expression}$`
+  * [EVAL](STMTS_General#eval): `${python expression}$`
 
 2. `$CMD{python parameters or code};`
 
-  * [EXEC](STMT_General#exec): `$EXEC{python code};`
-  * [STMT](STMT_General#stmt): `$STMT{python expression};`
+  * [EXEC](STMTS_General#exec): `$EXEC{python code};`
+  * [STMT](STMTS_General#stmt): `$STMT{python expression};`
 
 3. `$CMD[AMPL parameters]{python arguments or code};` 
 
-  * [SET](STMT_General#set): `$SET[set_name]{values};`
-  * [PARAM](STMT_General#param): `$PARAM[param_name]{values, i0=0};`
-  * [VAR](STMT_General#var): `$VAR[var_name]{typ="", lb=None, ub=None, index_set=None};`
-  * [CON](STMT_General#con): `$CON[constraint_name]{left, sign, right};`
+  * [SET](STMTS_General#set): `$SET[set_name]{values};`
+  * [PARAM](STMTS_General#param): `$PARAM[param_name]{values, i0=0};`
+  * [VAR](STMTS_General#var): `$VAR[var_name]{typ="", lb=None, ub=None, index_set=None};`
+  * [CON](STMTS_General#con): `$CON[constraint_name]{left, sign, right};`
 
 Additional statements:
 
