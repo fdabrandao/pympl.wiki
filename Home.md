@@ -6,8 +6,8 @@ PyMPL is a python extension to the AMPL modelling language that adds new stateme
 
   * [Useful links](#useful-links)
   * [Examples](#examples)
-  * [PyMPL parser](#pympl-parser)
-  * [PyMPL statements](STMTS)
+  * [PyMPL Parser](#pympl-parser)
+  * [PyMPL Statements](STMTS)
 
 ## Useful links
 
@@ -105,7 +105,7 @@ display{t in T} Z[t]; # number of bins of type t used
 display sum{t in T} C[t] * Z[t]; # cost
 end;
 ```
-## PyMPL parser
+## PyMPL Parser
 
 ```python
 import os
