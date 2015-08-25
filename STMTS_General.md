@@ -9,7 +9,7 @@
 * [$PARAM[...]{...};](#param)
 * [$VAR[...]{...};](#var)
 * [$CON[...]{...};](#con)
-* [Return to the index page](STMTS)
+* [Return to the index](STMTS)
 
 #### EVAL
 Usage: `${python expression}$`
