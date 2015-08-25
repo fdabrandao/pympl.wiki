@@ -1,7 +1,5 @@
 ## General PyMPL statements
 
-#### Table of Contents
-
 * [${...}$](#eval)
 * [$EXEC{...};](#exec)
 * [$STMT{...};](#stmt)
