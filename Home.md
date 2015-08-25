@@ -4,14 +4,10 @@ PyMPL is a python extension to the AMPL modelling language that adds new stateme
 
 ## Table of Contents
 
-  * [Wiki pages](#wiki-pages)
   * [Useful links](#useful-links)
   * [Examples](#examples)
   * [PyMPL parser](#pympl-parser)
-
-## Wiki pages
-
-* [PyMPL documentation](PyMPL)
+  * [PyMPL statements](STMTS)
 
 ## Useful links
 
