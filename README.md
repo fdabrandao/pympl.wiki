@@ -5,13 +5,27 @@ Faculdade de Ciencias, Universidade do Porto
 Porto, Portugal. All rights reserved. E-mail: <fdabrandao@dcc.fc.up.pt>.
 
 ---
-[PyMPL](https://github.com/fdabrandao/pympl) is a python extension to the AMPL modelling language that adds new statements for evaluating python code within AMPL models.
+[PyMPL](https://github.com/fdabrandao/pympl) is a python extension to the AMPL modelling language that adds new statements for evaluating python code within AMPL models. PyMPL includes, among others, procedures for modelling piecewise linear functions, arc-flow graphs for vector packing, and sub-tour elimination constraints for TSP.
 
 ## Useful links
 
 * PyMPL documentation: <https://github.com/fdabrandao/pympl/wiki>
 * GiHub repository: <https://github.com/fdabrandao/pympl>
 * BitBucket repository: <https://bitbucket.org/fdabrandao/pympl>
+
+## Setup
+
+Install from the pip repository:
+```bash
+$ sudo pip install pympl
+```
+
+Or build and install locally:
+```
+$ sudo pip install -r requirements.txt
+$ sudo pip install . --upgrade
+$ bash test.sh test_install
+```
 
 ## Examples
 
