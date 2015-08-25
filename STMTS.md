@@ -1,0 +1,45 @@
+## PyMPL statements
+
+There are three types of statements:
+
+1. `${python code}$`
+ 
+  * [EVAL](#eval): `${python expression}$`
+
+2. `$CMD{python parameters or code};`
+
+  * [EXEC](#exec): `$EXEC{python code};`
+  * [STMT](#stmt): `$STMT{python expression};`
+
+3. `$CMD[AMPL parameters]{python arguments or code};` 
+
+  * [SET](#set): `$SET[set_name]{values};`
+  * [PARAM](#param): `$PARAM[param_name]{values, i0=0};`
+  * [VAR](#var): `$VAR[var_name]{typ="", lb=None, ub=None, index_set=None};`
+  * [CON](#con): `$CON[constraint_name]{left, sign, right};`
+
+Additional statements:
+
+1. Statements for [VPSolver](https://github.com/fdabrandao/vpsolver):
+
+  * [VBP_LOAD](#vbp_load): `$VBP_LOAD[name]{fname, i0=0, d0=0};`
+  * [VBP_FLOW](#vbp_flow): `$VBP_FLOW[zvar]{W, w, b, bounds=None};`
+  * [VBP_GRAPH](#vbp_graph): `$VBP_GRAPH[V_name, A_name]{W, w, labels, bounds=None};`
+
+2. Statements for special ordered sets and piecewise linear functions:
+
+  * [SOS1](#sos1): `$SOS1{varl, ub=1};`
+  * [SOS2](#sos2): `$SOS2{varl, ub=1};`
+  * [PWL](#pwl): `$PWL[var_x, var_y]{xyvalues};`
+
+3. Statements for TSP:
+
+  * [ATSP_MTZ](#atsp_mtz): `$ATSP_MTZ{xvars, DL=False, cuts=False};`
+  * [ATSP_SCF](#atsp_scf): `$ATSP_SCF{xvars, cuts=False};`
+  * [ATSP_MCF](#atsp_mcf): `$ATSP_SCF{xvars, cuts=False};`
+
+**Note**: The values between `[]` are usually used to name new AMPL variables, constraints, sets, or parameters. Names starting with a `^` indicate that the corresponding AMPL element should not be defined by the command. This prefix is useful when the corresponding AMPL element was declared before and we do not want to declared it again.
+
+***
+Copyright © Filipe Brandão. All rights reserved.  
+E-mail: <fdabrandao@dcc.fc.up.pt>. [[Homepage](http://www.dcc.fc.up.pt/~fdabrandao/)]
