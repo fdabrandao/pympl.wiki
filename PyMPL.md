@@ -5,7 +5,6 @@ PyMPL is a python extension to the AMPL modelling language that adds new stateme
 ## Table of Contents
   * [Examples](#examples)
   * [PyMPL parser](#pympl-parser)
-  * [PyMPL statements](#pympl-statements)
 
 ## Examples
 
@@ -101,6 +100,7 @@ end;
 ## PyMPL parser
 
 ```python
+import os
 from pyvpsolver import PyMPL  # import the parser
 
 # Create a parser and pass local and global variables to the model:
