@@ -1,6 +1,6 @@
 ## General PyMPL statements
 
-### Table of Contents
+#### Table of Contents
 
 * [${...}$](#eval)
 * [$EXEC{...};](#exec)
