@@ -1,5 +1,10 @@
 ## Travelling Salesman Problem (TSP)
 
+* [$ATSP_MTZ{...};](#atsp_mtz)
+* [$ATSP_SCF{...};](#atsp_scf)
+* [$ATSP_MCF{...};](#atsp_mcf)
+* [Return to the index](STMTS)
+
 #### ATSP_MTZ
 Usage: `$ATSP_MTZ{xvars, DL=False, cuts=False};`
 
