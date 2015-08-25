@@ -2,10 +2,10 @@
 
 PyMPL is a python extension to the AMPL modelling language that adds new statements for evaluating python code within AMPL models.
 
-## Wiki pages
+### Wiki pages
 * [PyMPL documentation](PyMPL)
 
-## Useful links
+### Useful links
 * GiHub repository: <https://github.com/fdabrandao/pympl>
 * BitBucket repository: <https://bitbucket.org/fdabrandao/pympl>
 
