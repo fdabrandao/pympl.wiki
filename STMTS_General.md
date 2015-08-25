@@ -1,5 +1,15 @@
 ## General PyMPL statements
 
+### Table of Contents
+
+* [EVAL](#eval)
+* [EXEC](#exec)
+* [STMT](#stmt)
+* [SET](#set)
+* [PARAM](#param)
+* [VAR](#var)
+* [CON](#con)
+
 #### EVAL
 Usage: `${python expression}$`
 
