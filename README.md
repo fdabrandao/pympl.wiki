@@ -1,6 +1,6 @@
 ## Mathematical Modelling Toolbox PyMPL
 
-Copyright (C) 2013-2015, Filipe Brandão  
+Copyright (C) 2015-2015, Filipe Brandão  
 Faculdade de Ciencias, Universidade do Porto  
 Porto, Portugal. All rights reserved. E-mail: <fdabrandao@dcc.fc.up.pt>.
 
