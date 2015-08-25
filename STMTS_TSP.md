@@ -1,4 +1,4 @@
-### Travelling Salesman Problem (TSP)
+## Travelling Salesman Problem (TSP)
 
 #### ATSP_MTZ
 Usage: `$ATSP_MTZ{xvars, DL=False, cuts=False};`
