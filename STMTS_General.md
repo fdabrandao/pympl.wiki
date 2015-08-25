@@ -9,7 +9,7 @@
 * [$PARAM[...]{...};](#param)
 * [$VAR[...]{...};](#var)
 * [$CON[...]{...};](#con)
-* [Other PyMPL Statements](STMTS)
+* [Return to the index page](STMTS)
 
 #### EVAL
 Usage: `${python expression}$`
