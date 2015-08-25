@@ -1,4 +1,4 @@
-### Statements and procedures for VPSolver
+### VPSolver
 
 #### VBP_LOAD
 Usage: `$VBP_LOAD[name]{fname, i0=0, d0=0};`
