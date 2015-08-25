@@ -28,15 +28,15 @@ Additional statements:
 
 2. Statements for special ordered sets and piecewise linear functions:
 
-  * [SOS1](#sos1): `$SOS1{varl, ub=1};`
-  * [SOS2](#sos2): `$SOS2{varl, ub=1};`
-  * [PWL](#pwl): `$PWL[var_x, var_y]{xyvalues};`
+  * [SOS1](STMTS_SOS#sos1): `$SOS1{varl, ub=1};`
+  * [SOS2](STMTS_SOS#sos2): `$SOS2{varl, ub=1};`
+  * [PWL](STMTS_SOS#pwl): `$PWL[var_x, var_y]{xyvalues};`
 
 3. Statements for TSP:
 
-  * [ATSP_MTZ](#atsp_mtz): `$ATSP_MTZ{xvars, DL=False, cuts=False};`
-  * [ATSP_SCF](#atsp_scf): `$ATSP_SCF{xvars, cuts=False};`
-  * [ATSP_MCF](#atsp_mcf): `$ATSP_SCF{xvars, cuts=False};`
+  * [ATSP_MTZ](STMTS_TSP#atsp_mtz): `$ATSP_MTZ{xvars, DL=False, cuts=False};`
+  * [ATSP_SCF](STMTS_TSP#atsp_scf): `$ATSP_SCF{xvars, cuts=False};`
+  * [ATSP_MCF](STMTS_TSP#atsp_mcf): `$ATSP_SCF{xvars, cuts=False};`
 
 **Note**: The values between `[]` are usually used to name new AMPL variables, constraints, sets, or parameters. Names starting with a `^` indicate that the corresponding AMPL element should not be defined by the command. This prefix is useful when the corresponding AMPL element was declared before and we do not want to declared it again.
 
