@@ -1,4 +1,4 @@
-## PyMPL statements
+## PyMPL Statements
 
 There are three types of statements:
 
