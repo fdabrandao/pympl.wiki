@@ -1,5 +1,10 @@
 ## Special ordered sets and piecewise linear functions
 
+* [$SOS1{...};](#sos1)
+* [$SOS2{...};](#sos2)
+* [$PWL[...]{...};](#pwl)
+* [Return to the index](STMTS)
+
 #### SOS1
 Usage: `$SOS1{varl, ub=1};`
 
