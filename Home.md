@@ -105,6 +105,7 @@ display{t in T} Z[t]; # number of bins of type t used
 display sum{t in T} C[t] * Z[t]; # cost
 end;
 ```
+
 ## PyMPL Parser
 
 ```python
