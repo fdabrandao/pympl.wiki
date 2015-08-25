@@ -15,7 +15,7 @@ Porto, Portugal. All rights reserved. E-mail: <fdabrandao@dcc.fc.up.pt>.
 
 ## Setup
 
-Install from the pip repository:
+Install using pip:
 ```bash
 $ sudo pip install pympl
 ```
