@@ -3,23 +3,25 @@
 * [Introduction](#introduction)
 * [Examples](#examples)
 * [Parameters](#parameters)
-* [$WW_U{...};](#ww_u)
-* [$WW_U_B{...};](#ww_u_b)
-* [$WW_U_SC{...};](#ww_u_sc)
-* [$WW_U_SCB{...};](#ww_u_scb)
-* [$WW_U_LB{...};](#ww_u_lb)
-* [$WW_CC{...};](#ww_cc)
-* [$WW_CC_B{...};](#ww_cc_b)
-* [$LS_U or LS_U1{...};](#ls_u-or-ls_u1)
-* [$LS_U2{...};](#ls_u2)
-* [$LS_U_B{...};](#ls_u_b)
-* [Return to the index](STMTS)
+* [Wagner-Whitin models](#wagner-whitin-models)
+  * [$WW_U{...};](#ww_u)
+  * [$WW_U_B{...};](#ww_u_b)
+  * [$WW_U_SC{...};](#ww_u_sc)
+  * [$WW_U_SCB{...};](#ww_u_scb)
+  * [$WW_U_LB{...};](#ww_u_lb)
+  * [$WW_CC{...};](#ww_cc)
+  * [$WW_CC_B{...};](#ww_cc_b)
+* [Lot-sizing models](#lot-sizing-models)
+  * [$LS_U or LS_U1{...};](#ls_u-or-ls_u1)
+  * [$LS_U2{...};](#ls_u2)
+  * [$LS_U_B{...};](#ls_u_b)
+  * [Return to the index](STMTS)
 
-#### Introduction
+### Introduction
 
 The set of statements presented in this page come from the library of reformulations LS-LIB proposed in Production Planning by Mixed Integer Programming ([Pochet and Wolsey 2006](http://www.springer.com/us/book/9780387299594)). For more details please refer to the book.
 
-#### Examples
+### Examples
 
 `bike.mod`
 
@@ -180,6 +182,8 @@ end;
 
 For more details please refer to the book Production Planning by Mixed Integer Programming.
 
+### Wagner-Whitin models
+
 #### WW_U
 Usage: `$WW_U{s, y, d, NT, Tk};`
 
@@ -228,6 +232,8 @@ Usage: `$WW_CC_B{s, r, y, d, C, NT, Tk};`
 Description: Wagner-Whitin, Constant Capacity and Backlogging.
 
 Parameters: see [parameter description](#parameters).
+
+### Lot-sizing models
 
 #### LS_U or LS_U1
 Usage: `$LS_U{s, x, y, d, NT, Tk};` or `LS_U1{s, x, y, d, NT, Tk};`
