@@ -1,5 +1,6 @@
 ## Library of reformulations for Lot-sizing problems (LS-LIB)
 
+* [Introduction](#introduction)
 * [Examples](#examples)
 * [Parameters](#parameters)
 * [$WW_U{...};](#ww_u)
@@ -14,7 +15,155 @@
 * [$LS_U_B{...};](#ls_u_b)
 * [Return to the index](STMTS)
 
+#### Introduction
+
+The set of statements presented in this page come from the library of reformulations LS-LIB proposed in Production Planning by Mixed Integer Programming ([Pochet and Wolsey 2006](http://www.springer.com/us/book/9780387299594)). For more details please refer to the book.
+
 #### Examples
+
+`bike.mod`
+
+```ampl
+# PPbyMIP: A Tiny Planning Model (Section 1.1, pag. 9)
+# LS-U Model (4.1)-(4.5) (Section 4.1, pag. 117)
+$PARAM[NT]{8};
+param p := 100;
+param q := 5000;
+param h := 5;
+param s_ini := 200;
+$PARAM[d]{[400, 400, 800, 800, 1200, 1200, 1200, 1200],i0=1};
+
+var x{1..NT}, >= 0;
+var y{1..NT}, binary;
+var s{0..NT}, >= 0;
+param C{t in 1..NT} := sum{tt in t..NT} d[tt]; 
+# enough capacity to procude everything => LS-U problem
+
+minimize cost:
+    sum{t in 1..NT} (p * x[t] + q * y[t]) + sum{t in 1..NT-1} (h * s[t]);
+
+s.t. dem_sat{t in 1..NT}: s[t-1] + x[t] = d[t] + s[t];
+s.t. s0: s[0] = s_ini;
+s.t. sNT: s[NT] = 0;
+s.t. vub{t in 1..NT}: x[t] <= C[t] * y[t];
+
+$EXEC{
+def mrange(a, b):
+    return range(a, b+1)
+
+NT = _params["NT"]
+demand = _params["d"]
+
+s = ["s[%d]"%(t) for t in mrange(0, NT)]
+x = ["x[%d]"%(t) for t in mrange(1, NT)]
+y = ["y[%d]"%(t) for t in mrange(1, NT)]
+d = [demand[t] for t in mrange(1, NT)]
+LS_U(s, x, y, d, NT)
+};
+
+solve;
+display x;
+display y;
+display s;
+end;
+```
+
+`clb.mod`
+
+
+```ampl
+# Consumer Goods Production (pag. 195)
+$EXEC{
+def mrange(a, b):
+    return range(a, b+1)
+
+BACKLOG = True
+};
+
+$PARAM[NI]{4}; # number of items
+$PARAM[NT]{30}; # number of shifts
+
+# set-up costs for each period:
+$PARAM[q]{[100, 100, 100, 9999, 100, 100, 100, 100, 100, 9999,
+           100, 100, 100, 100, 100, 100, 100, 100, 9999, 100,
+           100, 100, 100, 100, 9999, 100, 100, 100, 100, 100], i0=1};
+
+# production per hour for each item:
+$PARAM[a]{[807, 608, 1559, 1622], i0=1};
+
+# storage costs per hour for each item:
+$PARAM[h]{[0.0025, 0.0030, 0.0022, 0.0022], i0=1};
+
+$PARAM[g]{50};     # start-up cost
+$PARAM[gamma]{50}; # switch-off cost
+$PARAM[rho]{2};    # backlog cost/storage cost ratio
+
+$PARAM[L]{7};  # production lower-bound
+$PARAM[C]{16}; # production upper-bound
+
+# demand:
+$PARAM[d]{read_demand("data/cldemand.dat", _params["NI"], _params["NT"])};
+
+# production time:
+var x{1..NI, 1..NT}, >= 0;
+
+# storage variables:
+var s{1..NI, 1..NT}, >= 0;
+
+# backlog variables:
+var r{1..NI, 1..NT}, ${">= 0" if BACKLOG else "== 0"}$;
+
+# production variables:
+var y{1..NI, 1..NT}, binary;
+
+# start-up of item i at the beginning of period t:
+var z{1..NI, 1..NT}, binary;
+
+# switch-off of item i at the end of period t:
+var w{1..NI, 1..NT}, binary;
+
+minimize cost:
+    sum{i in 1..NI, t in 1..NT}
+        (h[i]*a[i]*s[i, t] + h[i]*rho*a[i]*r[i, t] +
+         q[t]*y[i, t] + g*z[i, t] + gamma*w[i, t]);
+
+s.t. dem_sat{i in 1..NI, t in 1..NT}:
+    (if t > 1 then s[i, t-1] - r[i, t-1]) + x[i, t] = d[i, t] + s[i, t] - r[i, t];
+
+s.t. upper_bound{i in 1..NI, t in 1..NT}: x[i, t] <= C*y[i, t];
+s.t. lower_bound{i in 1..NI, t in 1..NT}: x[i, t] >= L*y[i, t];
+
+s.t. setups1{i in 1..NI, t in 1..NT}:
+    z[i, t] - (if t > 1 then w[i, t-1]) = y[i, t] - (if t > 1 then y[i, t-1]);
+s.t. setups2{i in 1..NI, t in 1..NT}:
+    z[i, t] <= y[i, t];
+
+s.t. one_at_time{t in 1..NT}: sum{i in 1..NI} y[i, t] <= 1;
+
+$EXEC{
+NI = _params["NI"]
+NT = _params["NT"]
+L = _params["L"]
+C = _params["C"]
+demand = _params["d"]
+for i in mrange(1, NI):
+    s = ["s[%d,%d]"%(i, t) for t in mrange(1, NT)]
+    x = ["x[%d,%d]"%(i, t) for t in mrange(1, NT)]
+    y = ["y[%d,%d]"%(i, t) for t in mrange(1, NT)]
+    z = ["z[%d,%d]"%(i, t) for t in mrange(1, NT)]
+    d = [demand[i, t] for t in mrange(1, NT)]
+    if BACKLOG is False:
+        WW_U(s, y, d, NT)
+    else:
+        r = ["r[%d,%d]"%(i, t) for t in mrange(1, NT)]
+        w = ["w[%d,%d]"%(i, t) for t in mrange(1, NT)]
+        LS_U_B(s, r, x, y, d, NT)
+        WW_U_SCB(s, r, y, z, w, d, NT, Tk=5)
+};
+
+solve;
+end;
+```
 
 #### Parameters
 
@@ -29,7 +178,7 @@
 * `C`- production capacity;
 * `Tk`- approximation parameter.
 
-For more details please refer to the book Production Planning by Mixed Integer Programming ([Pochet and Wolsey 2006](http://www.springer.com/us/book/9780387299594)).
+For more details please refer to the book Production Planning by Mixed Integer Programming.
 
 #### WW_U
 Usage: `$WW_U{s, y, d, NT, Tk};`
