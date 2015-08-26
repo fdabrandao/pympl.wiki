@@ -18,8 +18,21 @@
 
 #### Parameters
 
+* `NT`- number of periods;
+* `s`- list of size `NT` (s0=0) or `NT+1` with the stock variables for each period;
+* `r`- list of size `NT` with the backlog variables for each period;
+* `y`- list of size `NT` with the set-up variables for each period;
+* `z`- list of size `NT` with the start-up variables for each period;
+* `w`- list of size `NT` with the switch-off variables for each period;
+* `d`- list of size `NT` with the demand for each period;
+* `L`- production lower-bound;
+* `C`- production capacity;
+* `Tk`- approximation parameter.
+
+For more details please refer to the book Production Planning by Mixed Integer Programming ([Pochet and Wolsey 2006](http://www.springer.com/us/book/9780387299594)).
+
 #### WW_U
-Usage: `$WW_U{S, Y, D, NT, Tk};`
+Usage: `$WW_U{s, y, d, NT, Tk};`
 
 Description: Basic Wagner-Whitin.
 
