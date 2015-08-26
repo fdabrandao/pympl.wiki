@@ -10,6 +10,8 @@ Usage: `$VBP_LOAD[name]{fname, i0=0, d0=0};`
 
 Description: loads vector packing instances.
 
+Requirements: [VPSolver](https://github.com/fdabrandao/vpsolver)
+
 Parameters:
 
   * AMPL:
@@ -76,6 +78,8 @@ Usage: `$VBP_FLOW[zvar_name]{W, w, b, bounds=None};`
 
 Description: generates arc-flow models with graph compression for vector packing instances.
 
+Requirements: [VPSolver](https://github.com/fdabrandao/vpsolver)
+
 Parameters:
 
   * AMPL:
@@ -124,6 +128,8 @@ end;
 
 #### VBP_GRAPH
 Usage: `$VBP_GRAPH[V_name, A_name]{W, w, labels, bounds=None};`
+
+Requirements: [VPSolver](https://github.com/fdabrandao/vpsolver)
 
 Description: generates compressed arc-flow graphs for vector packing instances.  
 
