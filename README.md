@@ -1,4 +1,4 @@
-## Mathematical Modelling Toolbox PyMPL
+## PyMPL Mathematical Modelling Toolbox
 
 Copyright (C) 2015-2015, Filipe Brandão  
 Faculdade de Ciencias, Universidade do Porto  
