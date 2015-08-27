@@ -1,4 +1,4 @@
-## Special ordered sets (SOS) and piecewise linear functions (PWL)
+## Special ordered sets and piecewise linear functions
 
 * [$SOS1{...};](#sos1)
 * [$SOS2{...};](#sos2)
