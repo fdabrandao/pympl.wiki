@@ -1,4 +1,4 @@
-## PyMPL: Mathematical Programming Toolbox for AMPL
+### PyMPL: Mathematical Programming Toolbox for AMPL
 
 Copyright (C) 2015-2015, Filipe Brandão  
 Faculdade de Ciencias, Universidade do Porto  
