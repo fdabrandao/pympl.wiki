@@ -286,7 +286,7 @@ Description: Discrete lot-sizing (without initial stock) with backlogging.
 Parameters: see [parameter description](#parameters).
 
 #### DLS_CC_SC
-Usage: `$DLS_CC_SC{s, y, z, d, NT, Tk=None};`
+Usage: `$DLS_CC_SC{s, y, z, d, C, NT, Tk=None};`
 
 Description: Discrete lot-sizing (without initial stock) with start-up costs.
 
