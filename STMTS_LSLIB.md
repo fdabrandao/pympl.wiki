@@ -15,6 +15,7 @@
   * [$LS_U{...}; or LS_U1{...};](#ls_u-or-ls_u1)
   * [$LS_U2{...};](#ls_u2)
   * [$LS_U_B{...};](#ls_u_b)
+  * [$LS_U_SC{...};](#ls_u_sc)
 * [Discrete lot-sizing models](#discrete-lot-sizing-models)
   * [$DLSI_CC{...};](#dlsi_cc)
   * [$DLSI_CC_B{...};](#dlsi_cc_b)
@@ -259,6 +260,13 @@ Parameters: see [parameter description](#parameters).
 Usage: `$LS_U_B{s, r, x, y, d, NT, Tk=None};`
 
 Description: Multi-commodity formulation for LS-U-B.
+
+Parameters: see [parameter description](#parameters).
+
+#### LS_U_SC
+Usage: `$LS_U_SC{s, r, x, y, z, d, NT, Tk=None};`
+
+Description: Extended formulation for LS-U-SC.
 
 Parameters: see [parameter description](#parameters).
 
