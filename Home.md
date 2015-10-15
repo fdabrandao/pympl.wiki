@@ -7,7 +7,7 @@
   * [Useful links](#useful-links)
   * [Examples](#examples)
   * [PyMPL Parser](#pympl-parser)
-  * [PyMPL Tools](PyMPL-Tools)
+  * [PyMPL Tools](Tools)
   * [PyMPL Statements](STMTS)
 
 ### Useful links
