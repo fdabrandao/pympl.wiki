@@ -1,4 +1,4 @@
-## Additional tools
+## PyMPL Tools
 
 PyMPL includes a few tools in order to make it easier to parse PyMPL models, solve them and extract their solutions.
 
