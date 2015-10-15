@@ -15,19 +15,20 @@ Porto, Portugal. All rights reserved. E-mail: <fdabrandao@dcc.fc.up.pt>.
 * PyMPL documentation: <https://github.com/fdabrandao/pympl/wiki>
 * GiHub repository: <https://github.com/fdabrandao/pympl>
 * BitBucket repository: <https://bitbucket.org/fdabrandao/pympl>
+* PyPI repository: <https://pypi.python.org/pypi/PyMPL>
 
 ### Setup
 
 Install from the repository:
 ```bash
-$ sudo pip install pympl
+$ pip install pympl
 ```
 
 Or build and install locally:
 ```
-$ sudo pip install -r requirements.txt
-$ sudo pip install . --upgrade
-$ bash test.sh test_install
+$ pip install -r requirements.txt
+$ pip install . --upgrade
+$ bash test.sh
 ```
 
 PyMPL can also be used inside a [Docker container](https://github.com/fdabrandao/pympl/wiki/Docker) that includes a simple web app for an easy usage.
