@@ -1,4 +1,6 @@
-## Solver Wrappers
+## PyMPL Tools
+
+### Solver Wrappers
 PyMPL includes several scripts for solving MPS/LP models using different
 solvers:
 
@@ -18,7 +20,7 @@ $ X_wrapper.sh --mps model.mps --wsol vars.sol
 $ X_wrapper.sh --lp model.lp --wsol vars.sol
 ```
 
-### PyMPL Tools
+### Tools
 
 How to import: 
 
@@ -44,3 +46,5 @@ How to use:
     * Arguments:
         * `verbose`: `True` or `False`.
     * Note: The default behaviour is overridden if the `verbose` argument is set to a value different from `None` in any API call.
+
+### glpkutils
