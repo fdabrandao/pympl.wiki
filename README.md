@@ -15,6 +15,7 @@ Porto, Portugal. All rights reserved. E-mail: <fdabrandao@dcc.fc.up.pt>.
 * PyMPL documentation: <https://github.com/fdabrandao/pympl/wiki>
 * GiHub repository: <https://github.com/fdabrandao/pympl>
 * BitBucket repository: <https://bitbucket.org/fdabrandao/pympl>
+* Docker repository: <https://hub.docker.com/r/fdabrandao/pympl>
 * PyPI repository: <https://pypi.python.org/pypi/PyMPL>
 
 ### Setup
