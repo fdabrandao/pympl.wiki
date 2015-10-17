@@ -20,7 +20,7 @@ Porto, Portugal. All rights reserved. E-mail: <fdabrandao@dcc.fc.up.pt>.
 
 ### Setup
 
-Install from the repository:
+Install from the [repository](https://pypi.python.org/pypi/PyMPL):
 ```bash
 $ pip install pympl
 ```
