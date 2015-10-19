@@ -7,7 +7,7 @@
   * [Useful links](#useful-links)
   * [Examples](#examples)
   * [PyMPL parser](#pympl-parser)
-  * [PyMPL tools](Tools)
+  * [PyMPL tools](PyMPL-Tools)
   * [PyMPL statements](STMTS)
   * [Docker container](Docker-container)
 
