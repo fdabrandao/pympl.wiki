@@ -9,7 +9,7 @@
   * [PyMPL parser](#pympl-parser)
   * [PyMPL tools](Tools)
   * [PyMPL statements](STMTS)
-  * [Docker container](Docker)
+  * [Docker container](Docker-container)
 
 ### Useful links
 
