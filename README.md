@@ -32,7 +32,7 @@ $ pip install . --upgrade
 $ bash test.sh
 ```
 
-PyMPL can also be used inside a [Docker container](https://github.com/fdabrandao/pympl/wiki/Docker) that includes a simple web app for an easy usage.
+PyMPL can also be used inside a [Docker container](https://github.com/fdabrandao/pympl/wiki/Docker-container) that includes a simple web app for an easy usage.
 
 ### Examples
 
