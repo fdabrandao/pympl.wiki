@@ -8,6 +8,14 @@ Version 1.0
 
 (release date to be announced, codename to be selected)
 
+Version 0.8.1
+-------------
+
+Bugfix release, released on October 29th 2015
+
+- Fixed bugs in WW-U-SCB and WW-CC-B.
+- Fixed compatibility issues with AMPL.
+
 Version 0.8.0
 -------------
 
