@@ -264,7 +264,7 @@ Description: Multi-commodity formulation for LS-U-B.
 Parameters: see [parameter description](#parameters).
 
 #### LS_U_SC
-Usage: `$LS_U_SC{s, r, x, y, z, d, NT, Tk=None};`
+Usage: `$LS_U_SC{s, x, y, z, d, NT, Tk=None};`
 
 Description: Extended formulation for LS-U-SC.
 
