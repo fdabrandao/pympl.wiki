@@ -16,6 +16,7 @@
   * [$LS_U2{...};](#ls_u2)
   * [$LS_U_B{...};](#ls_u_b)
   * [$LS_U_SC{...};](#ls_u_sc)
+  * [$LS_U_SCB{...};](#ls_u_scb)
 * [Discrete lot-sizing models](#discrete-lot-sizing-models)
   * [$DLSI_CC{...};](#dlsi_cc)
   * [$DLSI_CC_B{...};](#dlsi_cc_b)
@@ -266,7 +267,14 @@ Parameters: see [parameter description](#parameters).
 #### LS_U_SC
 Usage: `$LS_U_SC{s, x, y, z, d, NT, Tk=None};`
 
-Description: Extended formulation for LS-U-SC.
+Description: Extended formulation for LS-U-SC. (Note: not ready to be used at the moment)
+
+Parameters: see [parameter description](#parameters).
+
+#### LS_U_SCB
+Usage: `$LS_U_SCB{s, x, y, z, w, d, NT, Tk=None};`
+
+Description: Extended formulation for LS-U-SC,B.  (Note: not ready to be used at the moment)
 
 Parameters: see [parameter description](#parameters).
 
