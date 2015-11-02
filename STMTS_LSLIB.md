@@ -269,7 +269,7 @@ Usage: `$LS_U_SC{s, x, y, z, d, NT, Tk=None};`
 
 Description: Extended formulation for LS-U-SC. 
 
-Notes: *not ready to be used at the moment*.
+Notes: **not ready to be used at the moment**.
 
 Parameters: see [parameter description](#parameters).
 
@@ -278,7 +278,7 @@ Usage: `$LS_U_SCB{s, x, y, z, w, d, NT, Tk=None};`
 
 Description: Extended formulation for LS-U-SC,B.
 
-Notes: *not ready to be used at the moment*.
+Notes: **not ready to be used at the moment**.
 
 Parameters: see [parameter description](#parameters).
 
