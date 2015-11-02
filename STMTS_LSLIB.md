@@ -248,12 +248,20 @@ Usage: `$LS_U{s, x, y, d, NT, Tk=None};` or `LS_U1{s, x, y, d, NT, Tk=None};`
 
 Description: Multi-commodity formulation for LS-U.
 
+Notes: 
+* Assumes s[NT] = 0 is optimal;
+* Not compatible with the LB variant.
+
 Parameters: see [parameter description](#parameters).
 
 #### LS_U2
 Usage: `$LS_U2{s, x, y, d, NT, Tk=None};`
 
 Description: Shortest path formulation for LS-U.
+
+Notes: 
+* Assumes s[NT] = 0 is optimal;
+* Not compatible with the LB variant.
 
 Parameters: see [parameter description](#parameters).
 
@@ -262,6 +270,10 @@ Usage: `$LS_U_B{s, r, x, y, d, NT, Tk=None};`
 
 Description: Multi-commodity formulation for LS-U-B.
 
+Notes: 
+* Assumes s[NT] = 0 is optimal;
+* Not compatible with the LB variant.
+
 Parameters: see [parameter description](#parameters).
 
 #### LS_U_SC
@@ -269,7 +281,9 @@ Usage: `$LS_U_SC{s, x, y, z, d, NT, Tk=None};`
 
 Description: Extended formulation for LS-U-SC. 
 
-Note: **not ready to be used at the moment**.
+Notes: 
+* Assumes s[NT] = 0 is optimal;
+* Not compatible with the LB variant.
 
 Parameters: see [parameter description](#parameters).
 
@@ -278,7 +292,9 @@ Usage: `$LS_U_SCB{s, x, y, z, w, d, NT, Tk=None};`
 
 Description: Extended formulation for LS-U-SC,B.
 
-Note: **not ready to be used at the moment**.
+Notes: 
+* Assumes s[NT] = 0 is optimal;
+* Not compatible with the LB variant.
 
 Parameters: see [parameter description](#parameters).
 
