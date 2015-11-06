@@ -248,10 +248,6 @@ Usage: `$LS_U{s, x, y, d, NT, Tk=None};` or `LS_U1{s, x, y, d, NT, Tk=None};`
 
 Description: Multi-commodity formulation for LS-U.
 
-Notes: 
-* Assumes s[NT] = 0 is optimal;
-* Not compatible with the LB variant.
-
 Parameters: see [parameter description](#parameters).
 
 #### LS_U2
