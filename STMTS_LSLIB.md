@@ -266,10 +266,6 @@ Usage: `$LS_U_B{s, r, x, y, d, NT, Tk=None};`
 
 Description: Multi-commodity formulation for LS-U-B.
 
-Notes: 
-* Assumes s[NT] = 0 is optimal;
-* Not compatible with the LB variant.
-
 Parameters: see [parameter description](#parameters).
 
 #### LS_U_SC
