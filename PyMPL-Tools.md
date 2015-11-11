@@ -28,7 +28,6 @@ var x{I}, >= 0;
 $VBP_FLOW[Z]{W, w,  ["x[1]", "x[2]", "x[3]", "x[4]", "x[5]", "x[6]"]};
 minimize obj: Z;
 s.t. demand{i in I}: x[i] >= b[i];
-solve;
 end;
 ```
 
