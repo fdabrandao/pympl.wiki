@@ -1,6 +1,6 @@
 ## PyMPL: A Mathematical Programming Toolbox
-Copyright (C) 2015-2015, Filipe Brandão  
-Faculdade de Ciencias, Universidade do Porto  
+Copyright (C) 2015-2016, Filipe Brandão  
+Faculdade de Ciências, Universidade do Porto  
 Porto, Portugal. All rights reserved. E-mail: <fdabrandao@dcc.fc.up.pt>.
 
 ---
