@@ -68,8 +68,8 @@ $PARAM[b{^I}]{instance.b};
 
 var x{I}, >= 0;
 
-# Generate an arc-flow model for instance1:
-$VBP_FLOW[Z]{_instance1.W, _instance1.w, ["x[%d]"%i for i in _sets['I']]};
+# Generate the arc-flow model:
+$VBP_FLOW[Z]{instance.W, instance.w, ["x[%d]"%i for i in _sets['I']]};
 # Variable declarations and flow conservation constraints will be created here
 
 minimize obj: Z;
