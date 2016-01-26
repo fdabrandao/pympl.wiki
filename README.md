@@ -24,7 +24,7 @@ Install from the [repository](https://pypi.python.org/pypi/PyMPL):
 ```bash
 $ pip install pympl
 ```
-Note: use `pip install pyvpsolver --pre` if you want to install the latest pre-release.
+Note: use `pip install pympl --pre` if you want to install the latest pre-release.
 
 Or build and install locally:
 ```
