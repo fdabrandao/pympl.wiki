@@ -59,7 +59,12 @@ end;
 
 ```ampl
 # Load a vector packing instance from a file:
-$VBP_LOAD[instance1{I,D}]{"instance1.vbp", i0=1};
+$EXEC{
+from pyvpsolver import VBP
+instance = VBP.from_file("data/instance.vbp")
+};
+$SET[I]{range(instance.m)};
+$PARAM[b{^I}]{instance.b};
 
 var x{I}, >= 0;
 
@@ -68,7 +73,7 @@ $VBP_FLOW[Z]{_instance1.W, _instance1.w, ["x[%d]"%i for i in _sets['I']]};
 # Variable declarations and flow conservation constraints will be created here
 
 minimize obj: Z;
-s.t. demand{i in I}: x[i] >= instance1_b[i]; # demand constraints
+s.t. demand{i in I}: x[i] >= b[i]; # demand constraints
 end;
 ```
 
