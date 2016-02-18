@@ -14,7 +14,7 @@ user@locahost ~$ docker pull fdabrandao/pympl
 Option 2: `clone` PyMPL and `build` locally:
 
 ```bash 
-user@locahost ~$ git clone git@github.com:fdabrandao/pympl.git pympl
+user@locahost ~$ git clone https://github.com/fdabrandao/pympl.git pympl
 user@locahost ~$ docker build -t fdabrandao/pympl pympl
 ```
 
