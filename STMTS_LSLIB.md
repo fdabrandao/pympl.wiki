@@ -63,9 +63,9 @@ def mrange(a, b):
 NT = _params["NT"]
 demand = _params["d"]
 
-s = ["s[%d]"%(t) for t in mrange(0, NT)]
-x = ["x[%d]"%(t) for t in mrange(1, NT)]
-y = ["y[%d]"%(t) for t in mrange(1, NT)]
+s = ["s[{}]".format(t) for t in mrange(0, NT)]
+x = ["x[{}]".format(t) for t in mrange(1, NT)]
+y = ["y[{}]".format(t) for t in mrange(1, NT)]
 d = [demand[t] for t in mrange(1, NT)]
 LS_U(s, x, y, d, NT)
 };
@@ -151,16 +151,16 @@ L = _params["L"]
 C = _params["C"]
 demand = _params["d"]
 for i in mrange(1, NI):
-    s = ["s[%d,%d]"%(i, t) for t in mrange(1, NT)]
-    x = ["x[%d,%d]"%(i, t) for t in mrange(1, NT)]
-    y = ["y[%d,%d]"%(i, t) for t in mrange(1, NT)]
-    z = ["z[%d,%d]"%(i, t) for t in mrange(1, NT)]
+    s = ["s[{},{}]".format(i, t) for t in mrange(1, NT)]
+    x = ["x[{},{}]".format(i, t) for t in mrange(1, NT)]
+    y = ["y[{},{}]".format(i, t) for t in mrange(1, NT)]
+    z = ["z[{},{}]".format(i, t) for t in mrange(1, NT)]
     d = [demand[i, t] for t in mrange(1, NT)]
     if BACKLOG is False:
         WW_U(s, y, d, NT)
     else:
-        r = ["r[%d,%d]"%(i, t) for t in mrange(1, NT)]
-        w = ["w[%d,%d]"%(i, t) for t in mrange(1, NT)]
+        r = ["r[{},{}]".format(i, t) for t in mrange(1, NT)]
+        w = ["w[{},{}]".format(i, t) for t in mrange(1, NT)]
         LS_U_B(s, r, x, y, d, NT)
         WW_U_SCB(s, r, y, z, w, d, NT, Tk=5)
 };
