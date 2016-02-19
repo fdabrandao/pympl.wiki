@@ -47,7 +47,7 @@ $VBP_LOAD[instance1{I,D}]{"instance1.vbp", i0=1};
 var x{I}, >= 0;
 
 # Generate an arc-flow model for instance1:
-$VBP_FLOW[Z]{_instance1.W, _instance1.w, ["x[%d]"%i for i in _sets['I']]};
+$VBP_FLOW[Z]{_instance1.W, _instance1.w, ["x[{}]".format(i) for i in _sets['I']]};
 # Variable declarations and flow conservation constraints will be created here
 
 minimize obj: Z;
@@ -88,9 +88,9 @@ var Z{T}, integer, >= 0;
 # Assignment variables:
 var x{T, I}, integer, >= 0;
 # Generate an arc-flow graph for each bin type:
-$VBP_FLOW[^Z[1]]{W1, ws, ["x[1, %d]"%i for i in _sets['I']]};
-$VBP_FLOW[^Z[2]]{W2, ws, ["x[2, %d]"%i for i in _sets['I']]};
-$VBP_FLOW[^Z[3]]{W3, ws, ["x[3, %d]"%i for i in _sets['I']]};
+$VBP_FLOW[^Z[1]]{W1, ws, ["x[1, {}]".format(i) for i in _sets['I']]};
+$VBP_FLOW[^Z[2]]{W2, ws, ["x[2, {}]".format(i) for i in _sets['I']]};
+$VBP_FLOW[^Z[3]]{W3, ws, ["x[3, {}]".format(i) for i in _sets['I']]};
 # Note: the ^prefix is used to avoid the redefinition of Z
 
 minimize obj: sum{t in T} C[t] * Z[t];
