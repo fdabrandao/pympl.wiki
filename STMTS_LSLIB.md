@@ -69,11 +69,6 @@ y = ["y[%d]"%(t) for t in mrange(1, NT)]
 d = [demand[t] for t in mrange(1, NT)]
 LS_U(s, x, y, d, NT)
 };
-
-solve;
-display x;
-display y;
-display s;
 end;
 ```
 
@@ -169,8 +164,6 @@ for i in mrange(1, NI):
         LS_U_B(s, r, x, y, d, NT)
         WW_U_SCB(s, r, y, z, w, d, NT, Tk=5)
 };
-
-solve;
 end;
 ```
 
