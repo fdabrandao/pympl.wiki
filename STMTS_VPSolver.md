@@ -103,7 +103,6 @@ instance = VBP.from_file("instance.vbp")
 };
 $PARAM[b{I}]{instance.b, i0=1};
 $VBP_GRAPH[V,A]{instance.W, instance.w, range(1, instance.m+1)};
-
 # Variables:
 var Z, integer, >= 0; # amount of flow in the feedback arc
 var f{A}, integer, >= 0; # amount of flow in each arc
