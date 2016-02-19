@@ -41,8 +41,10 @@ instance = VBP.from_file("instance.vbp")
 };
 $PARAM[b{I}]{instance.b, i0=1};
 var x{I}, >= 0;
-$VBP_FLOW[Z]{instance.W, instance.w, ["x[{}]".format(i) for i in range(1, instance.m+1)]};    
-
+$VBP_FLOW[Z]{
+    instance.W, instance.w, 
+    ["x[{}]".format(i) for i in range(1, instance.m+1)]
+};    
 minimize obj: Z;
 s.t. demand{i in I}: x[i] >= instance1_b[i]; # demand constraints
 end;
@@ -79,9 +81,9 @@ Parameters:
     * `labels`: item labels;
     * `bounds`: maximum demand for each item;
     * `binary`: binary patterns (if `True`) or general integer patterns (if `False`);
-    * `S`: source node label;
-    * `T`: target node label;
-    * `LOSS`: loss arcs label.
+    * `S`: label for the source node;
+    * `T`: label for the target node;
+    * `LOSS`: label for loss arcs.
 
 Creates:
 
@@ -127,7 +129,7 @@ Parameters:
     * `zvars_name`: name of the set of variables associated with each feedback arc;
   * Python:
     * `Ws`: list of bin capacities;
-    * `ws`: list of lists of item incarnations;
+    * `ws`: list of lists of weights of item incarnations;
     * `b`: item demands (may include strings with variable names if the demand is not fixed);
     * `bounds`: maximum demand for each item;
     * `binary`: binary patterns (if `True`) or general integer patterns (if `False`).
@@ -145,15 +147,18 @@ Examples:
 ```ampl
 $EXEC{
 from pyvpsolver import MVP
-inst = MVP.from_file("instance.mvp")
+instance = MVP.from_file("instance.mvp")
 };
-$PARAM[Cs{T}]{inst.Cs, i0=1};
-$PARAM[Qs{^T}]{inst.Qs, i0=1};
-$PARAM[b{I}]{inst.b, i0=1};
+$PARAM[Cs{T}]{instance.Cs, i0=1};
+$PARAM[Qs{^T}]{instance.Qs, i0=1};
+$PARAM[b{I}]{instance.b, i0=1};
 var Z{T}, integer, >= 0;
 var x{I}, >= 0;
-
-$MVP_FLOW[^Z{T}]{inst.Ws, inst.ws, ["x[{0}]".format(i+1) for i in range(inst.m)], i0=1};
+$MVP_FLOW[^Z{T}]{
+    instance.Ws, instance.ws, 
+    ["x[{0}]".format(i+1) for i in range(instance.m)], 
+    i0=1
+};
 minimize obj: sum{t in T} Z[t]*Cs[t];
 s.t. demand{i in I}: x[i] >= b[i];
 s.t. zub{t in T: Qs[t] != -1}: Z[t] <= Qs[t];
@@ -178,7 +183,7 @@ end;
 ```
 
 #### MVP_GRAPH
-Usage: `$VBP_GRAPH[V_name, A_name]{W, w, labels, bounds=None, binary=False, S="S", T="T", LOSS="LOSS"};`
+Usage: `$MVP_GRAPH[V_name, A_name]{Ws, ws, labels, bounds=None, binary=False, S="S", Ts=None, LOSS="LOSS"};`
 
 Requirements: [VPSolver](https://github.com/fdabrandao/vpsolver)
 
@@ -190,14 +195,14 @@ Parameters:
     * `V_name`: name for the set of vertices;
     * `A_name`: name for the set of arcs.
   * Python:
-    * `W`: bin capacity;
-    * `w`: item weights;
+    * `Ws`: list of bin capacities;
+    * `ws`: list of lists of weights of item incarnations;
     * `labels`: item labels;
     * `bounds`: maximum demand for each item;
     * `binary`: binary patterns (if `True`) or general integer patterns (if `False`);
-    * `S`: source node label;
-    * `T`: target node label;
-    * `LOSS`: loss arcs label.
+    * `S`: label for the source node;
+    * `Ts`: list of labels for the targets;
+    * `LOSS`: label for loss arcs.
 
 Creates:
 
@@ -212,22 +217,28 @@ Examples:
 
 ```ampl
 $EXEC{
-from pyvpsolver import VBP
-instance = VBP.from_file("instance.vbp")
+from pyvpsolver import MVP
+instance = MVP.from_file("instance.mvp")
 };
-$PARAM[b{I}]{instance.b};
-$VBP_GRAPH[V,A]{instance.W, instance.w, range(1, instance.m+1)};
-
-# Variables:
-var Z, integer, >= 0; # amount of flow in the feedback arc
-var f{A}, integer, >= 0; # amount of flow in each arc
-# Objective:
-maximize obj: f['T', 'S', 'LOSS'];
-# Flow conservation constraints:
-s.t. flowcon{k in V}: 
-    sum{(u,v,i) in A: v == k} f[u,v,i]  - sum{(u,v,i) in A: u == k} f[u, v, i] = 0;
-# Demand constraints:
-s.t. demand{k in I}: sum{(u,v,i) in A: i == k} >= b[i];
+$PARAM[Cs{T}]{instance.Cs, i0=1};
+$PARAM[Qs{^T}]{instance.Qs, i0=1};
+$PARAM[b{I}]{instance.b, i0=1};
+$MVP_GRAPH[V, A]{
+    instance.Ws, instance.ws,
+    {(i, j): (i+1, j+1) 
+        for i in range(instance.m) 
+        for j in range(len(instance.ws[i]))
+    },
+    instance.b,
+    S="S", 
+    Ts=["T{}".format(i+1) for i in range(len(instance.Ws))], 
+    LOSS=("LOSS", "ARC")
+};
+var f{(u, v, i, o) in A}, >= 0, <= (if i != 'LOSS' then b[i] else Infinity);
+s.t. flow_con{k in V}:
+    sum{(u, v, i, o) in A: v==k} f[u, v, i, o] - sum{(u, v, i, o) in A: u==k} f[u, v, i, o] = 0;
+s.t. demand{it in I}: sum{(u, v, i, o) in A: i == it} f[u, v, i, o] >= b[it];
+minimize obj: sum{t in T} Cs[t] * f['T'&t, 'S', 'LOSS', 'ARC'];
 ```
 
 ***
