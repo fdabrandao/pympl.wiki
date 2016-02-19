@@ -35,10 +35,6 @@ $PWL[x,y]{zip(xvalues, yvalues)};
 maximize obj: 2*x + 15*y;
 s.t. A: 3*x + 4*y <= 250;
 s.t. B: 7*x - 2*y + 3*u <= 170;
-
-solve;
-display x, y, u;
-display "Objective:", 2*x + 15*y;
 end;
 ```
 
@@ -56,9 +52,6 @@ $VBP_FLOW[Z]{_instance1.W, _instance1.w, ["x[%d]"%i for i in _sets['I']]};
 
 minimize obj: Z;
 s.t. demand{i in I}: x[i] >= instance1_b[i]; # demand constraints
-
-solve;
-display Z;
 end;
 ```
 
@@ -102,10 +95,6 @@ $VBP_FLOW[^Z[3]]{W3, ws, ["x[3, %d]"%i for i in _sets['I']]};
 
 minimize obj: sum{t in T} C[t] * Z[t];
 s.t. demand{i in I}: sum{t in T} x[t, i] >= b[i];
-
-solve;
-display{t in T} Z[t]; # number of bins of type t used
-display sum{t in T} C[t] * Z[t]; # cost
 end;
 ```
 
