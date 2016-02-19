@@ -90,7 +90,7 @@ Creates:
     * `set 'A_name'`: set of arcs.
   * Python:
     * `_sets['V_name']`: set of vertices;
-    * `_sets['A_name']`: set of arcs;
+    * `_sets['A_name']`: set of arcs.
 
 Examples:
 
