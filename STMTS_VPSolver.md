@@ -37,7 +37,7 @@ Examples:
 ```ampl
 $EXEC{
 from pyvpsolver import VBP
-instance = VBP.from_file("data/instance.vbp")
+instance = VBP.from_file("instance.vbp")
 };
 $PARAM[b{I}]{instance.b, i0=1};
 var x{I}, >= 0;
@@ -96,7 +96,7 @@ Examples:
 ```ampl
 $EXEC{
 from pyvpsolver import VBP
-instance = VBP.from_file("data/instance.vbp")
+instance = VBP.from_file("instance.vbp")
 };
 $PARAM[b{I}]{instance.b, i0=1};
 $VBP_GRAPH[V,A]{instance.W, instance.w, range(1, instance.m+1)};
@@ -144,7 +144,7 @@ Examples:
 ```ampl
 $EXEC{
 from pyvpsolver import MVP
-inst = MVP.from_file("data/small.mvp")
+inst = MVP.from_file("instance.mvp")
 };
 $PARAM[Cs{T}]{inst.Cs, i0=1};
 $PARAM[Qs{^T}]{inst.Qs, i0=1};
@@ -162,12 +162,17 @@ end;
 is replaced by:
 
 ```ampl
-var x{I}, >= 0;  
-/* arc-flow model with graph compression for instance.vbp */
-/* Z is the amount of flow on the feedback arc */
-/* x[i] = amount of flow on arcs associated with item i */
-minimize obj: Z;
-s.t. demand{i in I}: x[i] >= b[i]; # demand constraints
+set T := ...;
+param Cs{T};
+param Qs{T};
+var Z{T}, integer, >= 0;
+var x{I}, >= 0;
+/* arc-flow model with graph compression for instance.mvp */
+/* Z[t] is the amount of flow on the feedback arc for bins of type t */
+/* x[i] = amount of flow on arcs associated with items of type i */
+minimize obj: sum{t in T} Z[t]*Cs[t];
+s.t. demand{i in I}: x[i] >= b[i];
+s.t. zub{t in T: Qs[t] != -1}: Z[t] <= Qs[t];
 end;
 ```
 
@@ -207,7 +212,7 @@ Examples:
 ```ampl
 $EXEC{
 from pyvpsolver import VBP
-instance = VBP.from_file("data/instance.vbp")
+instance = VBP.from_file("instance.vbp")
 };
 $PARAM[b{I}]{instance.b};
 $VBP_GRAPH[V,A]{instance.W, instance.w, range(1, instance.m+1)};
