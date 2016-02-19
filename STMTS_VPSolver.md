@@ -99,7 +99,7 @@ from pyvpsolver import VBP
 instance = VBP.from_file("data/instance.vbp")
 };
 $PARAM[b{I}]{instance.b, i0=1};
-$VBP_GRAPH[V,A]{instance.W, instance.w, _sets['I']};
+$VBP_GRAPH[V,A]{instance.W, instance.w, range(1, instance.m+1)};
 
 # Variables:
 var Z, integer, >= 0; # amount of flow in the feedback arc
@@ -209,9 +209,8 @@ $EXEC{
 from pyvpsolver import VBP
 instance = VBP.from_file("data/instance.vbp")
 };
-$SET[I]{range(instance.m)};
-$PARAM[b{^I}]{instance.b};
-$VBP_GRAPH[V,A]{instance.W, instance.w, _sets['I']};
+$PARAM[b{I}]{instance.b};
+$VBP_GRAPH[V,A]{instance.W, instance.w, range(1, instance.m+1)};
 
 # Variables:
 var Z, integer, >= 0; # amount of flow in the feedback arc
