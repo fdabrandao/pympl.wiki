@@ -95,10 +95,6 @@ $PWL[x,y]{zip(<span class="pl-k">xval</span>ues, <span class="pl-k">yval</span>u
 <span class="pl-k">maximize</span> <span class="pl-k">obj</span><span class="pl-k">:</span> <span class="pl-c1">2</span><span class="pl-k">*</span>x <span class="pl-k">+</span> <span class="pl-c1">15</span><span class="pl-k">*</span>y;
 s.t. A<span class="pl-k">:</span> <span class="pl-c1">3</span><span class="pl-k">*</span>x <span class="pl-k">+</span> <span class="pl-c1">4</span><span class="pl-k">*</span>y <span class="pl-k">&lt;=</span> <span class="pl-c1">250</span>;
 s.t. B<span class="pl-k">:</span> <span class="pl-c1">7</span><span class="pl-k">*</span>x <span class="pl-k">-</span> <span class="pl-c1">2</span><span class="pl-k">*</span>y <span class="pl-k">+</span> <span class="pl-c1">3</span><span class="pl-k">*</span>u <span class="pl-k">&lt;=</span> <span class="pl-c1">170</span>;
-
-<span class="pl-k">solve</span>;
-<span class="pl-k">display</span> x, y, u;
-<span class="pl-k">display</span> <span class="pl-s"><span class="pl-pds">"</span>Objective:<span class="pl-pds">"</span></span>, <span class="pl-c1">2</span><span class="pl-k">*</span>x <span class="pl-k">+</span> <span class="pl-c1">15</span><span class="pl-k">*</span>y;
 <span class="pl-k">end</span>;</pre></div>
 
 <p><code>vector_packing.mod</code>:</p>
@@ -114,9 +110,6 @@ $VBP_FLOW[Z]{_instance1.W, _instance1.w, [<span class="pl-s"><span class="pl-pds
 
 <span class="pl-k">minimize</span> <span class="pl-k">obj</span><span class="pl-k">:</span> Z;
 s.t. demand{i <span class="pl-k">in</span> I}<span class="pl-k">:</span> x[i] <span class="pl-k">&gt;=</span> instance1_b[i]; <span class="pl-c"># demand constraints</span>
-
-<span class="pl-k">solve</span>;
-<span class="pl-k">display</span> Z;
 <span class="pl-k">end</span>;</pre></div>
 
 <p><code>variable_size_bin_packing.mod</code>:</p>
@@ -158,10 +151,6 @@ $VBP_FLOW[<span class="pl-k">^</span>Z[<span class="pl-c1">3</span>]]{W3, ws, [<
 
 <span class="pl-k">minimize</span> <span class="pl-k">obj</span><span class="pl-k">:</span> <span class="pl-k">sum</span>{t <span class="pl-k">in</span> T} C[t] <span class="pl-k">*</span> Z[t];
 s.t. demand{i <span class="pl-k">in</span> I}<span class="pl-k">:</span> <span class="pl-k">sum</span>{t <span class="pl-k">in</span> T} x[t, i] <span class="pl-k">&gt;=</span> b[i];
-
-<span class="pl-k">solve</span>;
-<span class="pl-k">display</span>{t <span class="pl-k">in</span> T} Z[t]; <span class="pl-c"># number of bins of type t used</span>
-<span class="pl-k">display</span> <span class="pl-k">sum</span>{t <span class="pl-k">in</span> T} C[t] <span class="pl-k">*</span> Z[t]; <span class="pl-c"># cost</span>
 <span class="pl-k">end</span>;</pre></div>
 
 <h3>
