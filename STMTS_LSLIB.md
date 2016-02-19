@@ -26,7 +26,7 @@
 
 ### Introduction
 
-The set of statements presented in this page came from the library of reformulations LS-LIB proposed in Production Planning by Mixed Integer Programming ([Pochet and Wolsey 2006](http://www.springer.com/us/book/9780387299594)). For more details please refer to the book.
+The set of statements presented in this page came from the library of reformulations LS-LIB proposed in Production Planning by Mixed Integer Programming ([Pochet and Wolsey 2006](http://www.springer.com/us/book/9780387299594)). For more details please refer to the book. The implementation of these reformulations was made in collaboration with Laurence Wolsey.
 
 ### Examples
 
