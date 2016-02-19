@@ -39,10 +39,9 @@ $EXEC{
 from pyvpsolver import VBP
 instance = VBP.from_file("data/instance.vbp")
 };
-$SET[I]{range(instance.m)};
-$PARAM[b{^I}]{instance.b};
+$PARAM[b{I}]{instance.b, i0=1};
 var x{I}, >= 0;
-$VBP_FLOW[Z]{instance.W, instance.w, ["x[%d]"%i for i in range(instance.m)]};    
+$VBP_FLOW[Z]{instance.W, instance.w, ["x[{}]".format(i) for i in range(1, instance.m+1)]};    
 
 minimize obj: Z;
 s.t. demand{i in I}: x[i] >= instance1_b[i]; # demand constraints
