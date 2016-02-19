@@ -51,6 +51,7 @@ end;
 is replaced by:
 
 ```ampl
+param b{I};
 var x{I}, >= 0;  
 /* arc-flow model with graph compression for instance.vbp */
 /* Z is the amount of flow on the feedback arc */
@@ -162,9 +163,9 @@ end;
 is replaced by:
 
 ```ampl
-set T := ...;
 param Cs{T};
 param Qs{T};
+param b{I};
 var Z{T}, integer, >= 0;
 var x{I}, >= 0;
 /* arc-flow model with graph compression for instance.mvp */
