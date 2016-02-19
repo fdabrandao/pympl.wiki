@@ -43,8 +43,6 @@ $VBP_FLOW[Z]{instance.W, instance.w, ["x[%d]"%i for i in range(instance.m)]};
 
 minimize obj: Z;
 s.t. demand{i in I}: x[i] >= instance1_b[i]; # demand constraints
-
-solve;
 end;
 ```
  
@@ -57,8 +55,6 @@ var x{I}, >= 0;
 /* x[i] = amount of flow on arcs associated with item i */
 minimize obj: Z;
 s.t. demand{i in I}: x[i] >= b[i]; # demand constraints
-
-solve;
 end;
 ```
 
