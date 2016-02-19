@@ -22,9 +22,10 @@ Additional statements:
 
 1. Statements for [VPSolver](https://github.com/fdabrandao/vpsolver):
 
-  * [VBP_LOAD](STMTS_VPSolver#vbp_load): `$VBP_LOAD[name]{fname, i0=0, d0=0};`
-  * [VBP_FLOW](STMTS_VPSolver#vbp_flow): `$VBP_FLOW[zvar]{W, w, b, bounds=None};`
-  * [VBP_GRAPH](STMTS_VPSolver#vbp_graph): `$VBP_GRAPH[V_name, A_name]{W, w, labels, bounds=None};`
+  * [VBP_FLOW](STMTS_VPSolver#vbp_flow): `$VBP_FLOW[zvar]{W, w, b, bounds=None, binary=False};`
+  * [VBP_GRAPH](STMTS_VPSolver#vbp_graph): `$VBP_GRAPH[V_name, A_name]{W, w, labels, bounds=None, binary=False};`
+  * [MVP_FLOW](STMTS_VPSolver#mvp_flow): `$MVP_FLOW[zvar]{Ws, ws, b, bounds=None, i0=0, binary=False};`
+  * [MVP_GRAPH](STMTS_VPSolver#mvp_graph): `$MVP_GRAPH[V_name, A_name]{Ws, ws, labels, bounds=None, S="S", Ts=["T1",...], LOSS="LOSS", binary=False};`
 
 2. Statements for special ordered sets and piecewise linear functions:
 
