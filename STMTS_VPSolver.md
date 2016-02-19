@@ -2,10 +2,12 @@
 
 * [$VBP_FLOW[...]{...};](#vbp_flow)
 * [$VBP_GRAPH[...]{...};](#vbp_graph)
+* [$MVP_FLOW[...]{...};](#mvp_flow)
+* [$MVP_GRAPH[...]{...};](#mvp_graph)
 * [Return to the index](STMTS)
 
 #### VBP_FLOW
-Usage: `$VBP_FLOW[zvar_name]{W, w, b, bounds=None};`
+Usage: `$VBP_FLOW[zvar_name]{W, w, b, bounds=None, binary=False};`
 
 Description: generates arc-flow models with graph compression for vector packing instances.
 
@@ -19,7 +21,8 @@ Parameters:
     * `W`: bin capacity;
     * `w`: item weights;
     * `b`: item demands (may include strings with variable names if the demand is not fixed);
-    * `bounds`: maximum demand for each item.  
+    * `bounds`: maximum demand for each item;
+    * `binary`: binary patterns (if `True`) or general integer patterns (if `False`).
 
 Creates:
 
@@ -59,7 +62,7 @@ end;
 ```
 
 #### VBP_GRAPH
-Usage: `$VBP_GRAPH[V_name, A_name]{W, w, labels, bounds=None};`
+Usage: `$VBP_GRAPH[V_name, A_name]{W, w, labels, bounds=None, binary=False, S="S", T="T", LOSS="LOSS"};`
 
 Requirements: [VPSolver](https://github.com/fdabrandao/vpsolver)
 
@@ -73,8 +76,12 @@ Parameters:
   * Python:
     * `W`: bin capacity;
     * `w`: item weights;
-    * `labels`: item labels ;
-    * `bounds`: maximum demand for each item.
+    * `labels`: item labels;
+    * `bounds`: maximum demand for each item;
+    * `binary`: binary patterns (if `True`) or general integer patterns (if `False`);
+    * `S`: source node label;
+    * `T`: target node label;
+    * `LOSS`: loss arcs label.
 
 Creates:
 
@@ -107,8 +114,6 @@ s.t. flowcon{k in V}:
 # Demand constraints:
 s.t. demand{k in I}: sum{(u,v,i) in A: i == k} >= b[i];
 ```
-
-Note: the source vertex is `'S'`, the target is `'T'`, and loss arcs are labeled with `'LOSS'`.
 
 ***
 Copyright © Filipe Brandão. All rights reserved.  
