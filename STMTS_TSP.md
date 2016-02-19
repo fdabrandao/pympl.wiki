@@ -32,7 +32,7 @@ $SET[A]{set of arcs};
 $PARAM[cost{^A}]{cost of each arc};
 var x{A}, binary;
 minimize total: sum{(i,j) in A} cost[i,j] * x[i,j];
-$ATSP_MTZ{{(i,j): "x[%d,%d]"%(i,j) for i, j in _sets['A']}, DL=True, cuts=True};
+$ATSP_MTZ{{(i,j): "x[{},{}]".format(i,j) for i, j in _sets['A']}, DL=True, cuts=True};
 ```
 
 #### ATSP_SCF
@@ -61,7 +61,7 @@ $SET[A]{set of arcs};
 $PARAM[cost{^A}]{cost of each arc};
 var x{A}, binary;
 minimize total: sum{(i,j) in A} cost[i,j] * x[i,j];
-$ATSP_SCF{{(i,j): "x[%d,%d]"%(i,j) for i, j in _sets['A']}, cuts=True};
+$ATSP_SCF{{(i,j): "x[{},{}]".format(i,j) for i, j in _sets['A']}, cuts=True};
 ```
 
 #### ATSP_MCF
@@ -90,7 +90,7 @@ $SET[A]{set of arcs};
 $PARAM[cost{^A}]{cost of each arc};
 var x{A}, binary;
 minimize total: sum{(i,j) in A} cost[i,j] * x[i,j];
-$ATSP_MCF{{(i,j): "x[%d,%d]"%(i,j) for i, j in _sets['A']}};
+$ATSP_MCF{{(i,j): "x[{},{}]".format(i,j) for i, j in _sets['A']}};
 ```
 
 ***
