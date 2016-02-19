@@ -99,8 +99,7 @@ $EXEC{
 from pyvpsolver import VBP
 instance = VBP.from_file("data/instance.vbp")
 };
-$SET[I]{range(instance.m)};
-$PARAM[b{^I}]{instance.b};
+$PARAM[b{I}]{instance.b, i0=1};
 $VBP_GRAPH[V,A]{instance.W, instance.w, _sets['I']};
 
 # Variables:
@@ -116,19 +115,19 @@ s.t. demand{k in I}: sum{(u,v,i) in A: i == k} >= b[i];
 ```
 
 #### MVP_FLOW
-Usage: `$VBP_FLOW[zvar_name]{W, w, b, bounds=None, binary=False};`
+Usage: `$MVP_FLOW[zvars_name]{Ws, ws, b, bounds=None, binary=False, i0=0};`
 
-Description: generates arc-flow models with graph compression for vector packing instances.
+Description: generates arc-flow models with graph compression for multiple-choice vector packing instances.
 
 Requirements: [VPSolver](https://github.com/fdabrandao/vpsolver)
 
 Parameters:
 
   * AMPL:
-    * `zvar_name`: variable name for the amount of flow in the feedback arc (which corresponds to the number of bins used);
+    * `zvars_name`: name of the set of variables associated with each feedback arc;
   * Python:
-    * `W`: bin capacity;
-    * `w`: item weights;
+    * `Ws`: list of bin capacities;
+    * `ws`: list of lists of item incarnations;
     * `b`: item demands (may include strings with variable names if the demand is not fixed);
     * `bounds`: maximum demand for each item;
     * `binary`: binary patterns (if `True`) or general integer patterns (if `False`).
@@ -136,8 +135,8 @@ Parameters:
 Creates:
 
   * AMPL:
-    * an arc-flow model with graph compression for the vector packing instance (variables and constraints);
-    * a variable `'zvar_name'` for the amount of flow in the feedback arc.
+    * an arc-flow model with graph compression for the multiple-choice vector packing instance (variables and constraints);
+    * a set of variables `'zvars_name'` for the amount of flow in each feedback arc.
   * Python:
     * stores information for solution extraction.
 
@@ -145,16 +144,19 @@ Examples:
 
 ```ampl
 $EXEC{
-from pyvpsolver import VBP
-instance = VBP.from_file("data/instance.vbp")
+from pyvpsolver import MVP
+inst = MVP.from_file("data/small.mvp")
 };
-$SET[I]{range(instance.m)};
-$PARAM[b{^I}]{instance.b};
+$PARAM[Cs{T}]{inst.Cs, i0=1};
+$PARAM[Qs{^T}]{inst.Qs, i0=1};
+$PARAM[b{I}]{inst.b, i0=1};
+var Z{T}, integer, >= 0;
 var x{I}, >= 0;
-$VBP_FLOW[Z]{instance.W, instance.w, ["x[%d]"%i for i in range(instance.m)]};    
 
-minimize obj: Z;
-s.t. demand{i in I}: x[i] >= instance1_b[i]; # demand constraints
+$MVP_FLOW[^Z{T}]{inst.Ws, inst.ws, ["x[{0}]".format(i+1) for i in range(inst.m)], i0=1};
+minimize obj: sum{t in T} Z[t]*Cs[t];
+s.t. demand{i in I}: x[i] >= b[i];
+s.t. zub{t in T: Qs[t] != -1}: Z[t] <= Qs[t];
 end;
 ```
  
