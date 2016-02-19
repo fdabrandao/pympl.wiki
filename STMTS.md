@@ -23,9 +23,9 @@ Additional statements:
 1. Statements for [VPSolver](https://github.com/fdabrandao/vpsolver):
 
   * [VBP_FLOW](STMTS_VPSolver#vbp_flow): `$VBP_FLOW[zvar]{W, w, b, bounds=None, binary=False};`
-  * [VBP_GRAPH](STMTS_VPSolver#vbp_graph): `$VBP_GRAPH[V_name, A_name]{W, w, labels, bounds=None, binary=False};`
-  * [MVP_FLOW](STMTS_VPSolver#mvp_flow): `$MVP_FLOW[zvar]{Ws, ws, b, bounds=None, i0=0, binary=False};`
-  * [MVP_GRAPH](STMTS_VPSolver#mvp_graph): `$MVP_GRAPH[V_name, A_name]{Ws, ws, labels, bounds=None, S="S", Ts=["T1",...], LOSS="LOSS", binary=False};`
+  * [VBP_GRAPH](STMTS_VPSolver#vbp_graph): `$VBP_GRAPH[V_name, A_name]{W, w, labels, bounds=None, binary=False, S="S", T="T", LOSS="LOSS"};`
+  * [MVP_FLOW](STMTS_VPSolver#mvp_flow): `$MVP_FLOW[zvars]{Ws, ws, b, bounds=None, binary=False, i0=0};`
+  * [MVP_GRAPH](STMTS_VPSolver#mvp_graph): `$MVP_GRAPH[V_name, A_name]{Ws, ws, labels, bounds=None, binary=False, S="S", Ts=None, LOSS="LOSS"};`
 
 2. Statements for special ordered sets and piecewise linear functions:
 
