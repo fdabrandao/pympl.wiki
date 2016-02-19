@@ -234,8 +234,8 @@ $MVP_GRAPH[V, A]{
     Ts=["T{}".format(i+1) for i in range(len(instance.Ws))], 
     LOSS=("LOSS", "ARC")
 };
-minimize obj: sum{t in T} Cs[t] * f['T'&t, 'S', 'LOSS', 'ARC'];
 var f{(u, v, i, o) in A}, >= 0, <= (if i != 'LOSS' then b[i] else Infinity);
+minimize obj: sum{t in T} Cs[t] * f['T'&t, 'S', 'LOSS', 'ARC'];
 s.t. flow_con{k in V}:
     sum{(u, v, i, o) in A: v==k} f[u, v, i, o] - sum{(u, v, i, o) in A: u==k} f[u, v, i, o] = 0;
 s.t. demand{it in I}: sum{(u, v, i, o) in A: i == it} f[u, v, i, o] >= b[it];
