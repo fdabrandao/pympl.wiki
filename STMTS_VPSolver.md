@@ -125,13 +125,14 @@ Requirements: [VPSolver](https://github.com/fdabrandao/vpsolver)
 Parameters:
 
   * AMPL:
-    * `zvars_name`: name of the set of variables associated with each feedback arc;
+    * `zvars_name`: name for the set of variables associated with each feedback arc;
   * Python:
     * `Ws`: list of bin capacities;
     * `ws`: list of lists of weights of item incarnations;
     * `b`: item demands (may include strings with variable names if the demand is not fixed);
     * `bounds`: maximum demand for each item;
-    * `binary`: binary patterns (if `True`) or general integer patterns (if `False`).
+    * `binary`: binary patterns (if `True`) or general integer patterns (if `False`);
+    * `i0`: initial index of zvars (zvars[i0], zvars[i0+1], ...).
 
 Creates:
 
