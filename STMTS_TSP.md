@@ -65,7 +65,7 @@ $ATSP_SCF{{(i,j): "x[{},{}]".format(i,j) for i, j in _sets['A']}, cuts=True};
 ```
 
 #### ATSP_MCF
-Usage: `$ATSP_SCF{xvars, cuts=False};`
+Usage: `$ATSP_MCF{xvars, cuts=False};`
 
 Description: creates a submodel for TSP using the multi commodity flow model of Wong (1980) and Claus (1984).
 
