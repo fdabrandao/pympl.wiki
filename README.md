@@ -9,7 +9,7 @@ Porto, Portugal. All rights reserved. E-mail: <fdabrandao@dcc.fc.up.pt>.
 
 ![](https://img.shields.io/badge/license-AGPLv3+-blue.svg)
 [![](https://travis-ci.org/fdabrandao/pympl.svg?branch=master)](https://travis-ci.org/fdabrandao/pympl)
-[![Coverage Status](https://coveralls.io/repos/github/fdabrandao/pympl/badge.svg?branch=experimental)](https://coveralls.io/github/fdabrandao/pympl?branch=experimental)
+[![Coverage Status](https://coveralls.io/repos/github/fdabrandao/pympl/badge.svg?branch=experimental)](https://coveralls.io/github/fdabrandao/pympl)
 
 ### Useful links
 
