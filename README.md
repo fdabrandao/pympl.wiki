@@ -31,7 +31,7 @@ Or build and install locally:
 ```
 $ pip install -r requirements.txt
 $ pip install . --upgrade
-$ bash test.sh
+$ cd examples; py.test -v --cov pympl
 ```
 
 PyMPL can also be used inside a [Docker container](https://github.com/fdabrandao/pympl/wiki/Docker-container) that includes a simple web app for an easy usage.
