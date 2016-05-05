@@ -4,11 +4,11 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [1.1.0] - 2016-05-05
 
-### Changed
-- Updated VPSolver statements (compatible with VPSolver 3.1.0 or superior).
+### Added
+- New unittests with py.test and coverage.
 
-### Fixed
-- Various bugfixes.
+### Removed 
+- Remove all experimental reformulations for lot-sizing.
 
 
 ## [1.0.0] - 2016-02-23
