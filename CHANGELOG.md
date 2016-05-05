@@ -2,7 +2,13 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
-## [Unreleased]
+## [1.1.0] - 2016-05-05
+
+### Changed
+- Updated VPSolver statements (compatible with VPSolver 3.1.0 or superior).
+
+### Fixed
+- Various bugfixes.
 
 
 ## [1.0.0] - 2016-02-23
@@ -128,7 +134,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Added
 - Initial version of PyMPL.
 
-[Unreleased]: https://github.com/fdabrandao/pympl/compare/v1.0.0...H
+[Unreleased]: https://github.com/fdabrandao/pympl/compare/v1.1.0...H
+[1.1.0]: https://github.com/fdabrandao/pympl/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/fdabrandao/pympl/compare/v0.8.2...v1.0.0
 [0.8.2]: https://github.com/fdabrandao/pympl/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/fdabrandao/pympl/compare/v0.8.0...v0.8.1
