@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## [1.1.0] - 2016-05-05
 
 ### Added
-- New unittests with py.test and coverage.
+- New unittests with `py.test` and `coverage`.
 
 ### Removed 
 - Remove all experimental reformulations for lot-sizing.
