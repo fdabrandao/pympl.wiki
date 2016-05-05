@@ -8,7 +8,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 - New unittests with `py.test` and `coverage`.
 
 ### Removed 
-- Remove all experimental reformulations for lot-sizing.
+- Removed all experimental reformulations for lot-sizing.
 
 
 ## [1.0.0] - 2016-02-23
