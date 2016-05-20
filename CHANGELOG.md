@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ## [1.1.1] - 2015-05-20
 
 ### Fixed
-- Fixed the item labels in the solution extraction procedures of VPSolver submodels.
+- Improved the item labels in the solution extraction procedures of VPSolver submodels.
 
 
 ## [1.1.0] - 2016-05-05
