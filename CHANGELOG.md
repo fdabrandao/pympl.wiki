@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file.
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.1.1] - 2015-05-20
+
+### Fixed
+- Fixed the item labels in the solution extraction procedures of VPSolver submodels.
+
+
 ## [1.1.0] - 2016-05-05
 
 ### Added
@@ -134,7 +140,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 ### Added
 - Initial version of PyMPL.
 
-[Unreleased]: https://github.com/fdabrandao/pympl/compare/v1.1.0...H
+[Unreleased]: https://github.com/fdabrandao/pympl/compare/v1.1.1...H
+[1.1.1]: https://github.com/fdabrandao/pympl/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/fdabrandao/pympl/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/fdabrandao/pympl/compare/v0.8.2...v1.0.0
 [0.8.2]: https://github.com/fdabrandao/pympl/compare/v0.8.1...v0.8.2
